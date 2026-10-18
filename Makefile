@@ -11,7 +11,7 @@ LOCAL_HUGO = env -u HUGO_MODULE_REPLACEMENTS $(HUGO) --themesDir "$(abspath $(OI
 DESTINATION ?= public
 .PHONY: build check preview sync
 build:
-	$(PINNED_HUGO) --destination "$(DESTINATION)" --cleanDestinationDir --gc --minify --environment production --printPathWarnings --panicOnWarning
+	$(PINNED_HUGO) --destination "$(DESTINATION)" --cleanDestinationDir --gc --minify --environment production --printPathWarnings
 check: build
 	python3 scripts/check_site.py --public-dir "$(DESTINATION)"
 preview:

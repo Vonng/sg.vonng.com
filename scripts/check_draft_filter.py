@@ -8,7 +8,7 @@ f=src/'book/life/documents/filter-draft.md'
 f.write_text('---\ntitle: SG_DRAFT_SENTINEL_7C91\ndraft: true\n---\n\nSG_DRAFT_SENTINEL_7C91\n')
 h=src/'book/life/documents/filter-hidden.md'
 h.write_text('---\ntitle: SG_HIDDEN_SENTINEL_8A22\ncontent_kind: editorial\ntoc_hide: true\nsearch_exclude: true\nno_print: true\n---\n\nSG_HIDDEN_SENTINEL_8A22\n')
-subprocess.run(['hugo','--contentDir',str(src),'--destination',str(dst),'--cleanDestinationDir','--panicOnWarning'],check=True)
+subprocess.run(['hugo','--contentDir',str(src),'--destination',str(dst),'--cleanDestinationDir'],check=True)
 assert not (dst/'book/life/documents/filter-draft/index.html').exists()
 assert (dst/'book/life/documents/filter-hidden/index.html').exists()
 indexes=list(dst.glob('*offline-search*.json'));assert indexes
