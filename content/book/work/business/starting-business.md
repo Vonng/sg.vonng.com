@@ -36,6 +36,7 @@ search_keywords: ["创业", "开公司", "ACRA", "Bizfile", "UEN", "Corppass", "
 | ICA LTVP／LTVP+ | PLOC明确不允许自雇。拟经营者应先向MOM核适用工作许可，不能把可受雇直接理解为可创业。 |
 | Student’s Pass | ICA条款对经营和工作有限制；学生打工豁免须按MOM具体条件判断，不能据此推定可自行经营企业。 |
 | 访客、居住海外的外国人 | 不居住新加坡者登记为董事有专门规则，但STVP不能用于在新实际经营；须分别核注册安排、入境目的和工作许可。 |
+{.wide .expand}
 
 来源：[ACRA：个人与本地负责人条件](https://www.acra.gov.sg/register/business/choosing-business-structure/)、[MOM：EP持股](https://www.mom.gov.sg/faq/employment-pass/can-an-ep-holder-be-a-shareholder-of-a-singapore-registered-company)、[S Pass／WP职务限制](https://www.mom.gov.sg/faq/work-pass-general/can-s-pass-or-work-permit-holders-be-registered-as-company-directors)、[PEP条件](https://www.mom.gov.sg/passes-and-permits/personalised-employment-pass/eligibility)、[ONE Pass经营范围](https://www.mom.gov.sg/faq/one-pass/do-onepass-holders-require-a-letter-of-consent-to-hold-secondary-directorship)、[PLOC不含自雇](https://www.mom.gov.sg/passes-and-permits/pre-approved-letter-of-consent/key-facts)、[ICA学生准证第12条](https://www.ica.gov.sg/docs/default-source/ica/files/docs/terms_-_conditions_stp.pdf?sfvrsn=964f6531_38)、[STVP限制](https://www.ica.gov.sg/enter-transit-depart/extend-stay)、[MOM：非本地居住董事](https://www.mom.gov.sg/faq/employment-pass/is-a-foreigner-required-to-apply-for-an-ep-if-he-is-registered-as-a-director-of-a-company-in-singapore-but-not-a-resident-of-singapore)。
 

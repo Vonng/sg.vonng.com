@@ -33,6 +33,7 @@ PAB 是 Power-Assisted Bicycle，电动助力自行车；PMD 是 Personal Mobili
 | 电动 PMD，如电滑板车 | 不可骑 | 不可骑 | 可以 | 可以 | 不可骑 |
 | 非电动 PMD，如脚蹬滑板车 | 可以 | 不可骑 | 可以 | 可以 | 不可骑 |
 | PMA，如轮椅、mobility scooter | 可以 | 可以 | 可以 | 可以 | 不可使用 |
+{.wide .expand}
 
 普通人行道骑行限速 **10 km/h** ，骑行及共享路径 **25 km/h** ；电动 PMA 在各类公共路径均限 **6 km/h** 。自行车或 PAB 上道路须遵守道路限速，不能进入高速公路、道路隧道和指定禁行高架路段。[LTA 设备路径图，2026 年 3 月版](https://www.lta.gov.sg/content/dam/ltagov/getting_around/active_mobility/rules_public_education/rules_code_of_conduct/pdf/where_devices_are_allowed_mar2026_web.pdf)、[道路规则](https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct.html)
 

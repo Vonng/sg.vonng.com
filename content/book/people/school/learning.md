@@ -41,6 +41,7 @@ IP也有不同终点。例如Victoria School与合作学校的六年IP通往Vict
 | 小学 | S$13 | S$343 | S$609.17 | S$1,049.17 |
 | 中学 | S$25 | S$700 | S$1,111.80 | S$2,211.80 |
 | 初级学院／Millennia Institute | S$33 | S$787 | S$1,319.43 | S$2,569.43 |
+{.wide .expand}
 
 公民及PR的相关GST获补贴，国际学生表中金额已含GST。自主学校另收的月费上限为本地学生S$18、国际学生S$19.62，实际看所选学校。独立学校、特殊独立学校、专门学校和SPED学校的收费要逐校查。[MOE：收费说明](https://www.moe.gov.sg/financial-matters/fees)
 

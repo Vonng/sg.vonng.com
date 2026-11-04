@@ -65,6 +65,7 @@ weight: 40
 | 未满五个月 | S$15 | 不适用 | 不适用 | 不适用 |
 | 首三只中的已绝育猫狗 | S$15 | S$25 | 不适用 | S$35 |
 | 首三只中的未绝育猫狗 | S$90 | S$165 | S$230 | 不适用 |
+{.wide .expand}
 
 第四只及以后的费用和领养优惠另有条件，须先符合饲养数量批准要求。一次性执照有效至该动物终身；未绝育动物的三年执照在更新绝育状态后可转为一次性执照。[AVS：执照费与回扣](https://avs.nparks.gov.sg/pets/licensing-a-pet/information-on-dog-and-cat-licences/licence-fees/)
 

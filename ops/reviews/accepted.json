@@ -402,7 +402,7 @@
     "editorial_report": "ops/reviews/hum10a-editorial.md",
     "editorial_json": "ops/reviews/hum10a-editorial.json",
     "review_scope": "HUM10表达维护及明确修正的独立限定事实/第三编辑；未变事实继承previous_review，原verified未刷新。",
-    "body_sha256": "e00f2d71669ea0fa91b8f9a9667e8381c81442f79c4ad05da82d3dc078f095c0",
+    "body_sha256": "99b5141f48377371efef978620e89afa098f813b37b76a89c59b69b1422b22cc",
     "reviewed_file_sha256": "bb9742e2ad4986975f4e0d7eccb0267169dc85de91977e9d7b63996e57fc52d4",
     "previous_review": {
       "author": "care_finance",
@@ -415,7 +415,14 @@
       "reviewed_file_sha256": "05949c2572f997e2b7dc75a3991c92e2dbc83b4ffc914a3865be48d823aef9b5"
     },
     "engineering": "B06A: production gate and 70 paths desktop/mobile, 50 extra live checks, print structure and six PDF visual samples passed; final metadata build/sync recorded in ops/checks/b06a-acceptance.json.",
-    "engineering_date": "2026-10-14"
+    "engineering_date": "2026-10-14",
+    "presentation_revision": {
+      "date": "2026-11-04",
+      "editor": "Codex",
+      "scope": "Added only OINK .wide .expand table attributes; prose, links, factual claims and original review dates are unchanged.",
+      "previous_body_sha256": "e00f2d71669ea0fa91b8f9a9667e8381c81442f79c4ad05da82d3dc078f095c0",
+      "previous_file_sha256": "bb9742e2ad4986975f4e0d7eccb0267169dc85de91977e9d7b63996e57fc52d4"
+    }
   },
   "content/book/foundations/government/institutions.md": {
     "author": "identity",
@@ -474,7 +481,7 @@
     "editorial_report": "ops/reviews/hum10b-editorial.md",
     "editorial_json": "ops/reviews/hum10b-editorial.json",
     "review_scope": "HUM10表达维护及明确修正的独立限定事实/第三编辑；未变事实继承previous_review，原verified未刷新。",
-    "body_sha256": "3e28c8ebd25730908dde16f701dd92e414d0067822967ef4115b5c3712bbfb56",
+    "body_sha256": "81bf46a211cf032450aee58e7ff24252d25ee36ca2edbf73abe53ba39c3a9868",
     "reviewed_file_sha256": "d07e5508a680a82fe277e3fe724cfc5d43fb0c03e6b9d75e1335491d835b0284",
     "previous_review": {
       "author": "root",
@@ -487,7 +494,14 @@
       "reviewed_file_sha256": "5323b90bfa02ff23a60695b6afaf93546a47eb4bbdadbf99753283685d0a3eed"
     },
     "engineering": "B06A: production gate and 70 paths desktop/mobile, 50 extra live checks, print structure and six PDF visual samples passed; final metadata build/sync recorded in ops/checks/b06a-acceptance.json.",
-    "engineering_date": "2026-10-14"
+    "engineering_date": "2026-10-14",
+    "presentation_revision": {
+      "date": "2026-11-04",
+      "editor": "Codex",
+      "scope": "Added only OINK .wide .expand table attributes; prose, links, factual claims and original review dates are unchanged.",
+      "previous_body_sha256": "3e28c8ebd25730908dde16f701dd92e414d0067822967ef4115b5c3712bbfb56",
+      "previous_file_sha256": "d07e5508a680a82fe277e3fe724cfc5d43fb0c03e6b9d75e1335491d835b0284"
+    }
   },
   "content/book/foundations/history/housing-industrialisation.md": {
     "author": "daily_history",
@@ -898,7 +912,7 @@
     "editorial_report": "ops/reviews/hum10a-editorial.md",
     "editorial_json": "ops/reviews/hum10a-editorial.json",
     "review_scope": "HUM10表达维护及明确修正的独立限定事实/第三编辑；未变事实继承previous_review，原verified未刷新。",
-    "body_sha256": "9162af04ed05cb613641dbb49f1feb4be71f60e805efbd599b8554e84c806f86",
+    "body_sha256": "6e5f64fcdb33e909b2a40821a537a05a9583e5f6fefd21b820706248fb9a1c47",
     "reviewed_file_sha256": "3ad48ea801fe2f095d97e1b15946b3315ef81d6d34a17f3c685e3ff0cc9ca9a8",
     "previous_review": {
       "author": "care_finance",
@@ -911,7 +925,14 @@
       "reviewed_file_sha256": "005539825c605484920a51a1853a1a4f30c082d5d44c6425849b60a1474237d8"
     },
     "engineering": "B06A: production gate and 70 paths desktop/mobile, 50 extra live checks, print structure and six PDF visual samples passed; final metadata build/sync recorded in ops/checks/b06a-acceptance.json.",
-    "engineering_date": "2026-10-14"
+    "engineering_date": "2026-10-14",
+    "presentation_revision": {
+      "date": "2026-11-04",
+      "editor": "Codex",
+      "scope": "Added only OINK .wide .expand table attributes; prose, links, factual claims and original review dates are unchanged.",
+      "previous_body_sha256": "9162af04ed05cb613641dbb49f1feb4be71f60e805efbd599b8554e84c806f86",
+      "previous_file_sha256": "3ad48ea801fe2f095d97e1b15946b3315ef81d6d34a17f3c685e3ff0cc9ca9a8"
+    }
   },
   "content/book/life/housing/tenancy.md": {
     "author": "root",
@@ -1068,7 +1089,7 @@
     "editorial_report": "ops/reviews/hum10a-editorial.md",
     "editorial_json": "ops/reviews/hum10a-editorial.json",
     "review_scope": "HUM10表达维护及明确修正的独立限定事实/第三编辑；未变事实继承previous_review，原verified未刷新。",
-    "body_sha256": "664a6e9f462ed82fe8143ddac61f6a054e7d714ace488dbc2cde281ae94c485b",
+    "body_sha256": "ab58142d037b27401aaf9b0a9c4b9457bf1978bf2e079e1d0c0e3a79ebb013fa",
     "reviewed_file_sha256": "1f36ce45985c35b1fbada9c18f412f99a8745a0a80b9bfbbe7f5b1b8ae954db3",
     "previous_review": {
       "author": "daily_history",
@@ -1081,7 +1102,14 @@
       "body_sha256": "7eea21348ebcd9e704f784048b60d4566f9ab108c223ae10a42d9be1d613a60c"
     },
     "engineering": "B06A: production gate and 70 paths desktop/mobile, 50 extra live checks, print structure and six PDF visual samples passed; final metadata build/sync recorded in ops/checks/b06a-acceptance.json.",
-    "engineering_date": "2026-10-14"
+    "engineering_date": "2026-10-14",
+    "presentation_revision": {
+      "date": "2026-11-04",
+      "editor": "Codex",
+      "scope": "Added only OINK .wide .expand table attributes; prose, links, factual claims and original review dates are unchanged.",
+      "previous_body_sha256": "664a6e9f462ed82fe8143ddac61f6a054e7d714ace488dbc2cde281ae94c485b",
+      "previous_file_sha256": "1f36ce45985c35b1fbada9c18f412f99a8745a0a80b9bfbbe7f5b1b8ae954db3"
+    }
   },
   "content/book/life/transport/airport-checkpoints.md": {
     "author": "root",
@@ -1192,7 +1220,7 @@
     "editorial_report": "ops/reviews/hum10b-editorial.md",
     "editorial_json": "ops/reviews/hum10b-editorial.json",
     "review_scope": "HUM10表达维护及明确修正的独立限定事实/第三编辑；未变事实继承previous_review，原verified未刷新。",
-    "body_sha256": "fbe5a1c0aa5e20c069459e36b9c9fd5b3898832d781bb2a904205f316edc438d",
+    "body_sha256": "40ada746f00d392e01429bf7f0b817b76777d926e0f71329b9a2287285e621c3",
     "reviewed_file_sha256": "0cc60f31cea48878993987b6bbfe351dac5af1eb17920e9590a3a1b59b75f101",
     "previous_review": {
       "author": "identity",
@@ -1205,7 +1233,14 @@
       "editorial_report": "ops/reviews/b04b-editorial.md"
     },
     "engineering": "B06A: production gate and 70 paths desktop/mobile, 50 extra live checks, print structure and six PDF visual samples passed; final metadata build/sync recorded in ops/checks/b06a-acceptance.json.",
-    "engineering_date": "2026-10-14"
+    "engineering_date": "2026-10-14",
+    "presentation_revision": {
+      "date": "2026-11-04",
+      "editor": "Codex",
+      "scope": "Added only OINK .wide .expand table attributes; prose, links, factual claims and original review dates are unchanged.",
+      "previous_body_sha256": "fbe5a1c0aa5e20c069459e36b9c9fd5b3898832d781bb2a904205f316edc438d",
+      "previous_file_sha256": "0cc60f31cea48878993987b6bbfe351dac5af1eb17920e9590a3a1b59b75f101"
+    }
   },
   "content/book/people/learning/higher-education.md": {
     "author": "daily_history",
@@ -1213,10 +1248,17 @@
     "editor": "root",
     "report": "ops/reviews/b04-higher-education-facts.md",
     "reviewed_file_sha256": "4bfeffcbf39bf75639137dd192f198da2f2cc5524719bddd3deb9fa9e62b842f",
-    "body_sha256": "37c662a2e83b67d7578f6d1cb9ec64751b07e0b6f77ef79097fc256dd0a6ec3c",
+    "body_sha256": "4efe0a66b296670cf26864c56f68767daa76b8673ef1b2bd92228bc7475076c5",
     "date": "2026-10-13",
     "editorial_report": "ops/reviews/b04c-editorial.md",
-    "engineering": "B04C accepted; production, actual desktop/mobile and sampled print passed; ops/checks/b04c-acceptance.json"
+    "engineering": "B04C accepted; production, actual desktop/mobile and sampled print passed; ops/checks/b04c-acceptance.json",
+    "presentation_revision": {
+      "date": "2026-11-04",
+      "editor": "Codex",
+      "scope": "Added only OINK .wide .expand table attributes; prose, links, factual claims and original review dates are unchanged.",
+      "previous_body_sha256": "37c662a2e83b67d7578f6d1cb9ec64751b07e0b6f77ef79097fc256dd0a6ec3c",
+      "previous_file_sha256": "09d27ad74c0c428611d8dd55bd70a775376a30bf54f9dee28fb27b8bade92e7e"
+    }
   },
   "content/book/people/healthcare/medicines.md": {
     "author": "care_finance",
@@ -1517,7 +1559,7 @@
     "editorial_report": "ops/reviews/hum10b-editorial.md",
     "editorial_json": "ops/reviews/hum10b-editorial.json",
     "review_scope": "HUM10表达维护及明确修正的独立限定事实/第三编辑；未变事实继承previous_review，原verified未刷新。",
-    "body_sha256": "880879035efc0c4f039ee60d550b34921f080808bacc12380a1d20b7b703f6e5",
+    "body_sha256": "9d5e45882f86699be98affc7e62e2dc056088c97aebf1e12425449f02488f74b",
     "reviewed_file_sha256": "1deea2280be1a2c1b6e3d2ce4f36962c6084a6b3a035741a355539735373dddf",
     "previous_review": {
       "author": "root",
@@ -1531,7 +1573,14 @@
       "engineering": "B04G production and actual desktop/mobile passed; sampled print and final sync recorded in ops/checks/b04g-acceptance.json"
     },
     "engineering": "B06A: production gate and 70 paths desktop/mobile, 50 extra live checks, print structure and six PDF visual samples passed; final metadata build/sync recorded in ops/checks/b06a-acceptance.json.",
-    "engineering_date": "2026-10-14"
+    "engineering_date": "2026-10-14",
+    "presentation_revision": {
+      "date": "2026-11-04",
+      "editor": "Codex",
+      "scope": "Added only OINK .wide .expand table attributes; prose, links, factual claims and original review dates are unchanged.",
+      "previous_body_sha256": "880879035efc0c4f039ee60d550b34921f080808bacc12380a1d20b7b703f6e5",
+      "previous_file_sha256": "1deea2280be1a2c1b6e3d2ce4f36962c6084a6b3a035741a355539735373dddf"
+    }
   },
   "content/book/people/school/learning.md": {
     "author": "root",
@@ -1544,7 +1593,7 @@
     "editorial_report": "ops/reviews/hum10b-editorial.md",
     "editorial_json": "ops/reviews/hum10b-editorial.json",
     "review_scope": "HUM10表达维护及明确修正的独立限定事实/第三编辑；未变事实继承previous_review，原verified未刷新。",
-    "body_sha256": "a710466c6d06c71e8ba758f273a02987acd79731ff2b719d9300ac2f1cdb4c30",
+    "body_sha256": "d4ed368651c9d69a8db0986576a3a39d9a5b84e128e37b4d0962b29851c8130d",
     "reviewed_file_sha256": "047d7e03051ce94c7008f8769902a27d243a9b5ebb37bb2c84445683dc508ec3",
     "previous_review": {
       "author": "daily_history",
@@ -1558,7 +1607,14 @@
       "engineering": "B04G production and actual desktop/mobile passed; sampled print and final sync recorded in ops/checks/b04g-acceptance.json"
     },
     "engineering": "B06A: production gate and 70 paths desktop/mobile, 50 extra live checks, print structure and six PDF visual samples passed; final metadata build/sync recorded in ops/checks/b06a-acceptance.json.",
-    "engineering_date": "2026-10-14"
+    "engineering_date": "2026-10-14",
+    "presentation_revision": {
+      "date": "2026-11-04",
+      "editor": "Codex",
+      "scope": "Added only OINK .wide .expand table attributes; prose, links, factual claims and original review dates are unchanged.",
+      "previous_body_sha256": "a710466c6d06c71e8ba758f273a02987acd79731ff2b719d9300ac2f1cdb4c30",
+      "previous_file_sha256": "047d7e03051ce94c7008f8769902a27d243a9b5ebb37bb2c84445683dc508ec3"
+    }
   },
   "content/book/people/accessibility/disability.md": {
     "author": "root",
@@ -1840,11 +1896,18 @@
     "date": "2026-10-14",
     "report": "ops/reviews/b06-job-search-facts.md",
     "editorial_report": "ops/reviews/b06-job-search-editorial.md",
-    "body_sha256": "f20dd633721b97dd9599be81172cc093134e913b62a05d100e94839d7f5fdf2b",
+    "body_sha256": "b6d3d86ee1531725dc46aab19de110625597a3aa9bc5ad52e4647e9666538c17",
     "reviewed_file_sha256": "4e00e6c4299446c402ee1ad7171785d2cad7ce23bbb08c944014fb639ed262bf",
     "review_source_file_sha256": "38a68d55d6da03817ed588ed7149b2d390b4c98cef4c51d89c6174e3938b803f",
     "engineering": "B06E: production gate,20 paths desktop/mobile (56 checks),66 extra actual topic/menu/search/navigation checks, print129 nodes/97 source lists/607 physical pages, root five web and seven physical PDF page visual samples passed; final metadata gate output identical to actual QA build and384 public products match paths/bytes/SHA, recorded in ops/checks/b06e-acceptance.json.",
-    "engineering_date": "2026-10-14"
+    "engineering_date": "2026-10-14",
+    "presentation_revision": {
+      "date": "2026-11-04",
+      "editor": "Codex",
+      "scope": "Added only OINK .wide .expand table attributes; prose, links, factual claims and original review dates are unchanged.",
+      "previous_body_sha256": "f20dd633721b97dd9599be81172cc093134e913b62a05d100e94839d7f5fdf2b",
+      "previous_file_sha256": "4e00e6c4299446c402ee1ad7171785d2cad7ce23bbb08c944014fb639ed262bf"
+    }
   },
   "content/book/work/business/risk-exit.md": {
     "author": "review_state_audit",

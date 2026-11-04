@@ -147,3 +147,4 @@ weight: 30
 | AEIS / S-AEIS / CEQ | 国际学生入学考试 / 补充考试 / 剑桥英语资格考试；年龄、成绩和当届安排按申请路径核 | [孩子入学](/book/people/school/admission/) |
 | SCT / CJTS / DOS / Memorandum of Consent | 小额索赔法庭 / 法院线上系统 / 送达声明 / 双方同意书 | [合同争议与索赔](/book/rights/contracts/disputes/) |
 | DOI / PIR / eRegister | 临时旅行证件 / 行李异常报告 / 外交部行程登记；身份与作用分别核 | [旅行保险与境外求助](/book/rights/outdoors/travel-support/) |
+{.wide .expand}

@@ -2,7 +2,7 @@
 
 [![Website](https://img.shields.io/badge/Website-sg.vonng.com-245b54?style=flat-square)](https://sg.vonng.com/)
 [![Hugo Extended](https://img.shields.io/badge/Hugo-0.168.0_Extended-ff4088?style=flat-square&logo=hugo&logoColor=white)](https://gohugo.io/)
-[![OINK](https://img.shields.io/badge/OINK-1.3.2-245b54?style=flat-square)](https://github.com/pgsty/oink)
+[![OINK](https://img.shields.io/badge/OINK-1.5.0-245b54?style=flat-square)](https://github.com/pgsty/oink)
 [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?style=flat-square&logo=github)](https://github.com/Vonng/sg.vonng.com)
 
 面向中文读者的新加坡社会与生活参考书，涵盖社会背景、日常生活、家庭健康、工作财务和法律风险。可以从头阅读，也可以按正在处理的事项和自身处境查找。
@@ -23,9 +23,9 @@
 
 ## 本地运行
 
-需要 Hugo Extended **0.168.0**、Git 和 Python 3。OINK 主题通过 Git 子模块固定为 **v1.3.2**，站点构建不依赖 Node.js。
+需要 Hugo Extended **0.168.0**、Git 和 Python 3。OINK 主题通过 Git 子模块固定为 **v1.5.0**，站点构建不依赖 Node.js。
 
-SCSS 由 Hugo 内置编译器处理，无需另装 Sass。主题运行文件来自公开的 OINK `v1.3.2` 标签；本地构建仍可离线进行。
+SCSS 由 Hugo 内置编译器处理，无需另装 Sass。主题运行文件来自公开的 OINK `v1.5.0` 标签；本地构建仍可离线进行。
 
 
 ```sh

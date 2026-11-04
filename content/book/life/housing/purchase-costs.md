@@ -180,6 +180,7 @@ SSD 是出售时另核的卖方印花税。对较近的购买批次，税率如�
 | --- | --- | --- | --- | --- | --- |
 | 2017-03-11 至 2025-07-03 | 12% | 8% | 4% | 不征 SSD | 不征 SSD |
 | 2025-07-04 起 | 16% | 12% | 8% | 4% | 不征 SSD |
+{.wide .expand}
 
 SSD 按出售价格与出售时市值较高者计算。只是 2025 年 7 月 4 日前收到 OTP，之后才接受，仍须按实际取得日期核新规则。HDB 的 MOP 与 SSD 计时不同，特别安排获准出售也不当然免 SSD；继承、家庭转让或依法须处分等情况，查看对应取得日期及豁免条款。[IRAS：没有过渡期、MOP 与 SSD 的区别](https://www.iras.gov.sg/taxes/stamp-duty/for-property/selling-or-disposing-property/seller's-stamp-duty-(ssd)-for-residential-property)
 
