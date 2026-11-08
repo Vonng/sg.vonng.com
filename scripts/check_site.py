@@ -20,6 +20,8 @@ class Document(HTMLParser):
 def route(p,meta):
     if meta.get('url'): return meta['url']
     parts=list(p.relative_to('content').parts); name=Path(parts.pop()).stem
+    name,_,lang=name.partition('.')  # `_index.en.md` → /en/; zh stays at the root
+    if lang and lang!='zh': parts.insert(0,lang)
     if name not in ('_index','index'): parts.append(str(meta.get('slug',name)))
     return '/'+'/'.join(parts)+('/' if parts else '')
 
@@ -27,7 +29,7 @@ def foreign_residue(text):
     # Allow only the deliberate sibling-guide link in the site footer. Content,
     # region routes and the old site's analytics ID remain subject to the gate.
     footer = r'<footer\b[^>]*\bdata-td-shell-footer(?=[\s=>])[^>]*>.*?</footer>'
-    sibling = r'<a href=(?:"https://ca\.vonng\.com/"|https://ca\.vonng\.com/) target=(?:"_blank"|_blank) rel="noopener noreferrer">加拿大生活指南</a>'
+    sibling = r'<a href=(?:"https://ca\.vonng\.com/"|https://ca\.vonng\.com/) target=(?:"_blank"|_blank) rel="noopener noreferrer">(?:加拿大生活指南|Life in Canada)</a>'
     checked = re.sub(footer, lambda m: re.sub(sibling, '', m[0]), text, flags=re.S)
     return bool(re.search(r'ca\.vonng\.com|加拿大生活|/docs/regions/|G-KTPE9LDZ2W', checked))
 

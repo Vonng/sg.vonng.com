@@ -6,39 +6,93 @@
 @media print{.td-content table th,.td-content table td{color:#111!important;background:#fff!important;box-shadow:none!important;}}
 
 // ============================================================================
-// 首页 Landing — Tailwind 式的克制与秩序（与《加拿大生活指南》同一套设计语言）
-// 白色卡片 + 极细描边（ring）+ 轻阴影 + 浅灰分区带；适配 Oink 四种预设与亮暗模式
+// Home landing (zh + en) — 克制的参考书首页
+// 作用域：首页 front matter 的 body_class `guide-home`；分区模板见 layouts/_partials/sg/home/。
+// 文字不截断、不省略：短标题与说明用 text-wrap: balance 均衡换行，文案按桌面一行写。
 // ============================================================================
 
-.guide-home {
-  // ---- 色彩：以 Bootstrap 语义色映射 Tailwind 的 gray 色阶，跟随主题切换 ----
-  --guide-ink: var(--bs-body-color);                       // gray-700
-  --guide-ink-strong: var(--bs-emphasis-color);            // gray-900
-  --guide-muted: var(--bs-secondary-color);                // gray-600
-  --guide-subtle: var(--bs-tertiary-color);                // gray-400/500
-  --guide-canvas: var(--bs-body-bg);
-  --guide-surface: var(--td-brand-elev, #fff);             // white
-  --guide-band: color-mix(in srgb, var(--bs-emphasis-color) 2.5%, var(--guide-canvas)); // gray-50
-  --guide-fill: color-mix(in srgb, var(--bs-emphasis-color) 4%, var(--guide-surface));  // gray-100
-  --guide-ring: color-mix(in srgb, var(--bs-emphasis-color) 9%, transparent);            // ring-gray-900/5
-  --guide-ring-strong: color-mix(in srgb, var(--bs-emphasis-color) 16%, transparent);
+@mixin guide-route-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
 
-  --guide-accent: #245b54;
-  --guide-accent-hover: #1b4640;
+@mixin guide-hero-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 26rem;
+
+  .td-landing-button {
+    justify-content: center;
+    padding-inline: .75rem;
+  }
+  .td-landing-button--primary { grid-column: 1 / -1; }
+}
+
+// 英文省区名较长：窄屏上把其余省区收成一张分隔线列表，而不是九张独立卡片。
+@mixin guide-chip-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-radius: var(--guide-radius-md);
+  background: var(--guide-surface);
+  box-shadow: var(--guide-shadow-sm), 0 0 0 1px var(--guide-ring);
+  overflow: hidden;
+
+  > li + li { border-top: 1px solid var(--guide-ring); }
+
+  .guide-region-chip {
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    padding: .625rem 1rem;
+
+    &:hover { transform: none; background: var(--guide-accent-soft); }
+  }
+}
+
+.guide-home {
+  // ---- 色彩：以 Bootstrap 语义色映射中性色阶，跟随主题与预设切换 ----
+  --guide-ink: var(--bs-body-color);
+  --guide-ink-strong: var(--bs-emphasis-color);
+  --guide-muted: var(--bs-secondary-color);
+  --guide-subtle: var(--bs-tertiary-color);
+  --guide-canvas: var(--bs-body-bg);
+  --guide-surface: var(--td-brand-elev, #fff);
+  --guide-band: color-mix(in srgb, var(--bs-emphasis-color) 2.5%, var(--guide-canvas));
+  --guide-fill: color-mix(in srgb, var(--bs-emphasis-color) 4%, var(--guide-surface));
+  --guide-ring: color-mix(in srgb, var(--bs-emphasis-color) 9%, transparent);
+  --guide-rule: color-mix(in srgb, var(--bs-emphasis-color) 12%, transparent);
+
+  --guide-accent: #a8262f;
+  --guide-accent-hover: #8a1d25;
   --guide-accent-fg: #fff;
   --guide-accent-soft: color-mix(in srgb, var(--guide-accent) 9%, var(--guide-surface));
   --guide-accent-ring: color-mix(in srgb, var(--guide-accent) 40%, transparent);
 
-  // ---- 形状与阴影 ----
-  --guide-radius-sm: 8px;   // rounded-lg
-  --guide-radius-md: 12px;  // rounded-xl
-  --guide-radius-lg: 16px;  // rounded-2xl
+  --guide-radius-sm: 8px;
+  --guide-radius-md: 12px;
+  --guide-radius-lg: 16px;
   --guide-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / .05);
   --guide-shadow-md: 0 4px 6px -1px rgb(0 0 0 / .07), 0 2px 4px -2px rgb(0 0 0 / .05);
   --guide-hover-lift: -2px;
 
   --guide-mono: var(--bs-font-monospace, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
   --guide-serif: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", Georgia, serif;
+  --guide-title-tracking: .16em;
+
+  &:lang(en) {
+    --guide-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --guide-title-tracking: -.005em;
+  }
+
+  // 中文短句只在标点与空格处换行（配合 balance 均衡两行）；放不下时仍可在任意处折行，不会溢出。
+  &:lang(zh) :is(.td-landing-hero__lead, .td-landing-hero__note, .guide-head__desc, .guide-part__desc,
+    .guide-chapter__desc, .guide-route__desc, .guide-region__desc, .guide-about__desc, .guide-about__fact dd) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
 
   .td-site-container {
     max-width: 1280px;
@@ -66,16 +120,16 @@
   }
 
   // --------------------------------------------------------------------------
-  // 1. Hero 卷首：左侧书名、导语与按钮；右侧站点主题插画（保持原图比例）
+  // 1. Hero：左侧书名、导语、署名与入口；右侧原图（3:2）
   // --------------------------------------------------------------------------
   .td-main .guide-home-hero {
     min-height: 0;
-    padding: 56px 0 44px;
+    padding: 64px 0 56px;
     border-bottom: 1px solid var(--guide-ring);
 
     > .td-site-container {
       display: grid;
-      gap: 48px;
+      gap: 56px;
       align-items: center;
     }
   }
@@ -86,42 +140,64 @@
   }
 
   .td-landing-hero__title {
-    margin-bottom: 18px;
+    margin: 0 0 20px;
+    margin-inline-end: calc(-1 * var(--guide-title-tracking));
     font-family: var(--guide-serif);
     font-size: clamp(2.15rem, 3.35vw, 3.25rem);
     font-weight: 750;
-    letter-spacing: .16em;
-    margin-inline-end: -.16em;
+    letter-spacing: var(--guide-title-tracking);
     line-height: 1.22;
     color: var(--guide-ink-strong);
-    white-space: nowrap;
+    text-wrap: balance;
   }
 
   .td-landing-hero__lead {
-    max-width: 25.2em;
+    max-width: 25.5em;
     margin: 0;
-    font-size: 1.04rem;
-    line-height: 1.85;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--guide-ink);
+    text-wrap: balance;
+  }
+
+  &:lang(en) .td-landing-hero__lead {
+    max-width: 31em;
+    line-height: 1.65;
+  }
+
+  .td-landing-hero__note {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    margin: 14px 0 0;
+    font-size: .875rem;
+    line-height: 1.6;
     color: var(--guide-muted);
-    text-wrap: stable;
+    text-wrap: balance;
+
+    i {
+      flex-shrink: 0;
+      color: var(--guide-accent);
+      font-size: .8125rem;
+    }
   }
 
   .td-landing-hero__actions {
-    margin: 24px 0 0;
+    margin: 28px 0 0;
     gap: 12px;
   }
 
   .td-landing-hero__media {
     display: block;
-    aspect-ratio: 28 / 15; // static/images/neighbourhood.svg 为 560 × 300
+    aspect-ratio: 3 / 2;
     transform: none;
-    border-radius: 16px;
+    border-radius: var(--guide-radius-lg);
     background-size: cover;
     box-shadow: var(--guide-shadow-sm);
   }
 
   // --------------------------------------------------------------------------
-  // 2. 分区与标题：大留白、白底 / 浅灰底交替
+  // 2. 分区与标题：白底 / 浅灰底交替
   // --------------------------------------------------------------------------
   .guide-section {
     padding-block: 4.5rem;
@@ -129,10 +205,16 @@
     background: var(--guide-canvas);
   }
 
-  .guide-routes:not(.guide-profiles),
-  .guide-tools {
+  .guide-routes,
+  .guide-about {
     background: var(--guide-band);
     border-block: 1px solid var(--guide-ring);
+  }
+
+  // 同一页出现第二组事项卡片（如“按处境查”）时回到白底，保持分区交替。
+  .guide-routes.guide-profiles {
+    background: var(--guide-canvas);
+    border-block: 0;
   }
 
   .guide-head {
@@ -161,6 +243,7 @@
     font-size: 1rem;
     line-height: 1.6;
     color: var(--guide-muted);
+    text-wrap: balance;
   }
 
   .guide-head__more {
@@ -185,71 +268,69 @@
     }
   }
 
-  // 通用卡片：白底、极细描边、轻阴影
+  // 卡片：白底、极细描边、轻阴影
   .guide-part,
   .guide-route,
-  .guide-tool-card {
+  .guide-region,
+  .guide-region-chip,
+  .guide-about__panel {
     background: var(--guide-surface);
     border: 0;
     box-shadow: var(--guide-shadow-sm), 0 0 0 1px var(--guide-ring);
   }
 
-  // 通用徽章：rounded-md、浅底、细描边
-  %guide-badge {
+  %guide-tile {
     display: inline-flex;
     align-items: center;
-    padding: .25rem .625rem;
-    font-size: .8125rem;
-    font-weight: 500;
-    line-height: 1.25rem;
-    color: var(--guide-ink);
-    background: var(--guide-band);
-    border-radius: 6px;
-    box-shadow: inset 0 0 0 1px var(--guide-ring);
-    text-decoration: none;
-    white-space: nowrap;
-    transition: color .15s ease, background-color .15s ease, box-shadow .15s ease;
-
-    &:hover {
-      color: var(--guide-accent);
-      background: var(--guide-accent-soft);
-      box-shadow: inset 0 0 0 1px var(--guide-accent-ring);
-    }
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--guide-radius-sm);
+    background: var(--guide-accent-soft);
+    color: var(--guide-accent);
+    font-size: 1rem;
+    transition: background-color .2s ease, color .2s ease;
   }
 
   // --------------------------------------------------------------------------
-  // 3. 全书目录：每部分一张大卡片，上方标题与说明，下方章节条目
+  // 3. 全书目录：每部分一张卡片；左侧部分标题，右侧章节按列排开
   // --------------------------------------------------------------------------
   .guide-parts__list {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+    display: grid;
+    gap: 1.25rem;
   }
 
   .guide-part {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    padding: 1.75rem 1.75rem 1.25rem;
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    gap: 1.5rem 3rem;
+    padding: 1.75rem 2rem;
     border-radius: var(--guide-radius-lg);
   }
 
   .guide-part__intro {
     min-width: 0;
     display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: .25rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+  }
+
+  .guide-part__icon {
+    @extend %guide-tile;
+    margin-bottom: .5rem;
   }
 
   .guide-part__title {
     margin: 0;
-    font-size: 1.125rem;
+    font-size: 1.1875rem;
     font-weight: 700;
-    line-height: 1.75rem;
+    line-height: 1.5;
+    text-wrap: balance;
 
     a {
       color: var(--guide-ink-strong);
@@ -261,38 +342,35 @@
   .guide-part__desc {
     margin: 0;
     font-size: .875rem;
-    line-height: 1.5rem;
-    color: var(--guide-subtle);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.65;
+    color: var(--guide-muted);
+    text-wrap: balance;
   }
 
   .guide-part__chapters {
     list-style: none;
-    margin: 0 -.75rem;
+    margin: -.5rem -.75rem;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .25rem .5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--guide-rows, 3), auto);
+    grid-auto-flow: column;
+    gap: .125rem 1.5rem;
+    align-content: start;
   }
 
   .guide-chapter {
-    min-width: 0;
-  }
-
-  .guide-chapter__link {
     display: flex;
     flex-direction: column;
     gap: .125rem;
-    padding: .75rem;
+    height: 100%;
+    padding: .625rem .75rem;
     border-radius: var(--guide-radius-sm);
     text-decoration: none;
     transition: background-color .15s ease;
 
     &:hover {
       background: var(--guide-band);
-
       .guide-chapter__title { color: var(--guide-accent); }
     }
   }
@@ -302,41 +380,37 @@
     font-weight: 600;
     line-height: 1.5rem;
     color: var(--guide-ink-strong);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    text-wrap: balance;
     transition: color .15s ease;
   }
 
   .guide-chapter__desc {
+    font-weight: 400;
     font-size: .8125rem;
     line-height: 1.25rem;
     color: var(--guide-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    text-wrap: balance;
   }
 
   // --------------------------------------------------------------------------
-  // 4. 按事项查 / 按处境查：特性卡片网格（事项 5 列，处境 4 列）
+  // 4. 按事项查：竖向卡片（列数取自数据）或两列横排
   // --------------------------------------------------------------------------
   .guide-routes__grid {
-    --guide-columns: 5;
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(var(--guide-columns), minmax(0, 1fr));
+    grid-template-columns: repeat(var(--guide-columns, 5), minmax(0, 1fr));
     gap: 1rem;
-  }
 
-  .guide-routes__item {
-    min-width: 0;
+    > li { min-width: 0; }
   }
 
   .guide-route {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
     height: 100%;
     padding: 1.25rem;
     border-radius: var(--guide-radius-md);
@@ -355,24 +429,13 @@
     }
   }
 
-  .guide-route__head {
+  .guide-route__icon { @extend %guide-tile; }
+
+  .guide-route__text {
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-
-  .guide-route__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: var(--guide-radius-sm);
-    background: var(--guide-accent-soft);
-    color: var(--guide-accent);
-    font-size: 1rem;
-    transition: background-color .2s ease, color .2s ease;
+    gap: .25rem;
   }
 
   .guide-route__name {
@@ -384,129 +447,492 @@
   }
 
   .guide-route__desc {
-    margin-top: .25rem;
+    font-weight: 400;
     font-size: .8125rem;
     line-height: 1.25rem;
     color: var(--guide-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    text-wrap: balance;
   }
 
+  .guide-routes__grid--rows .guide-route { @include guide-route-row; }
+
   // --------------------------------------------------------------------------
-  // 5. 查询与说明：3 列工具卡片
+  // 5. 按地区查：重点省份主卡、简要省份次卡、其余省区入口
   // --------------------------------------------------------------------------
-  .guide-tools__grid {
-    --guide-columns: 3;
+  .guide-regions__featured,
+  .guide-regions__secondary {
     display: grid;
-    grid-template-columns: repeat(var(--guide-columns), minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
+    margin-bottom: 1.5rem;
   }
 
-  .guide-tool-card {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
+  .guide-region {
     padding: 1.75rem;
     border-radius: var(--guide-radius-lg);
   }
 
-  .guide-tool-card__title {
-    margin: 0;
-    font-size: 1.0625rem;
-    font-weight: 700;
-    line-height: 1.75rem;
+  .guide-region--secondary { padding: 1.5rem 1.75rem; }
 
-    a {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
-      color: var(--guide-ink-strong);
-      text-decoration: none;
+  .guide-region__main {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+    text-decoration: none;
 
-      &:hover { color: var(--guide-accent); }
-    }
+    &:hover .guide-region__title { color: var(--guide-accent); }
   }
 
-  .guide-tool-card__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  .guide-region__code {
+    @extend %guide-tile;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--guide-radius-md);
+    background: var(--guide-accent);
+    color: var(--guide-accent-fg);
+    font-family: var(--guide-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+
+  .guide-region--secondary .guide-region__code {
     width: 2.5rem;
     height: 2.5rem;
     border-radius: var(--guide-radius-sm);
     background: var(--guide-accent-soft);
     color: var(--guide-accent);
-    font-size: 1rem;
+    font-size: .875rem;
   }
 
-  .guide-tool-card__desc {
-    margin: .25rem 0 0;
+  .guide-region__heading {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .guide-region__title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.75rem;
+    color: var(--guide-ink-strong);
+    text-wrap: balance;
+    transition: color .15s ease;
+  }
+
+  .guide-region--secondary .guide-region__title {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .guide-region__desc {
+    font-weight: 400;
     font-size: .875rem;
     line-height: 1.5rem;
     color: var(--guide-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    text-wrap: balance;
   }
 
-  .guide-tool-card__links {
+  .guide-region__topics {
     list-style: none;
-    margin: auto 0 0;
-    padding: 1.25rem 0 0;
-    display: flex;
-    flex-wrap: wrap;
+    margin: 1.375rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .5rem;
 
-    a { @extend %guide-badge; }
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      height: 100%;
+      padding: .625rem .875rem;
+      font-size: .875rem;
+      line-height: 1.25rem;
+      color: var(--guide-ink);
+      background: var(--guide-band);
+      border-radius: var(--guide-radius-sm);
+      text-decoration: none;
+      transition: color .15s ease, background-color .15s ease;
+
+      span {
+        min-width: 0;
+        text-wrap: balance;
+      }
+
+      i {
+        flex-shrink: 0;
+        font-size: .625rem;
+        color: var(--guide-subtle);
+        transition: transform .15s ease, color .15s ease;
+      }
+
+      &:hover {
+        color: var(--guide-accent);
+        background: var(--guide-accent-soft);
+
+        i {
+          color: var(--guide-accent);
+          transform: translateX(2px);
+        }
+      }
+    }
+  }
+
+  .guide-region--secondary .guide-region__topics { margin-top: 1.125rem; }
+
+  .guide-regions__others {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: .75rem;
+
+    > li { min-width: 0; }
+  }
+
+  .guide-regions__others--wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .guide-region-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .125rem;
+    height: 100%;
+    padding: .875rem .5rem;
+    border-radius: var(--guide-radius-md);
+    text-decoration: none;
+    text-align: center;
+    transition: box-shadow .2s ease, transform .2s ease;
+
+    &:hover {
+      box-shadow: var(--guide-shadow-md), 0 0 0 1px var(--guide-accent-ring);
+      transform: translateY(var(--guide-hover-lift));
+    }
+  }
+
+  .guide-regions__others--wide .guide-region-chip {
+    flex-direction: row;
+    gap: .75rem;
+    padding: .75rem 1rem;
+    text-align: start;
+  }
+
+  .guide-region-chip__code {
+    font-family: var(--guide-mono);
+    font-size: .9375rem;
+    font-weight: 700;
+    line-height: 1.5rem;
+    color: var(--guide-accent);
+  }
+
+  .guide-region-chip__name {
+    font-weight: 400;
+    font-size: .75rem;
+    line-height: 1rem;
+    color: var(--guide-muted);
+  }
+
+  .guide-regions__others--wide .guide-region-chip__name {
+    font-size: .875rem;
+    line-height: 1.5rem;
+    color: var(--guide-ink);
   }
 
   // --------------------------------------------------------------------------
-  // 6. 响应式
+  // 6. 关于本书：版权页式的说明，左侧介绍与说明入口，右侧事实
   // --------------------------------------------------------------------------
-  @media (max-width: 1199px) {
-    .guide-routes__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .guide-profiles .guide-routes__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-about__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2rem 4rem;
+    padding: 2.5rem;
+    border-radius: var(--guide-radius-lg);
   }
 
-  @media (max-width: 991px) {
-    .guide-part__chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .guide-tools__grid { grid-template-columns: 1fr; }
+  .guide-about__intro {
+    min-width: 0;
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -.01em;
+      color: var(--guide-ink-strong);
+    }
   }
 
-  @media (max-width: 899px) {
+  .guide-about__desc {
+    max-width: 24em;
+    margin: .75rem 0 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--guide-muted);
+    text-wrap: balance;
+  }
+
+  .guide-about__links {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: .625rem;
+      height: 100%;
+      padding: .625rem .875rem;
+      font-size: .875rem;
+      font-weight: 500;
+      line-height: 1.25rem;
+      color: var(--guide-ink);
+      background: var(--guide-band);
+      border-radius: var(--guide-radius-sm);
+      text-decoration: none;
+      transition: color .15s ease, background-color .15s ease;
+
+      i {
+        flex-shrink: 0;
+        width: 1rem;
+        text-align: center;
+        color: var(--guide-accent);
+      }
+
+      &:hover {
+        color: var(--guide-accent);
+        background: var(--guide-accent-soft);
+      }
+    }
+  }
+
+  .guide-about__facts {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .guide-about__fact {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--guide-rule);
+
+    &:first-child {
+      padding-top: .25rem;
+      border-top: 0;
+    }
+
+    &:last-child { padding-bottom: 0; }
+
+    dt {
+      font-size: .8125rem;
+      font-weight: 600;
+      line-height: 1.6rem;
+      color: var(--guide-muted);
+    }
+
+    dd {
+      margin: 0;
+      font-size: .9375rem;
+      line-height: 1.6rem;
+      color: var(--guide-ink);
+      text-wrap: balance;
+
+      a {
+        color: var(--guide-ink-strong);
+        font-weight: 600;
+        text-decoration-color: var(--guide-accent-ring);
+        text-underline-offset: 3px;
+
+        &:hover { color: var(--guide-accent); }
+      }
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 7. 响应式
+  // --------------------------------------------------------------------------
+  // 平板与小桌面：部分卡片改为上下排列，让章节列表拿到整行宽度；其余省区改为三列横排。
+  @media (max-width: 1279.98px) {
+    .guide-routes__grid--cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      .guide-route { @include guide-route-row; }
+    }
+    .guide-part {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    .guide-part__intro {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: .875rem;
+    }
+    .guide-part__icon { margin-bottom: 0; }
+    .guide-part__desc { flex-basis: 100%; }
+    .guide-regions__others { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .guide-regions__others .guide-region-chip {
+      flex-direction: row;
+      gap: .625rem;
+      padding: .75rem;
+      text-align: start;
+    }
+    .guide-regions__others .guide-region-chip__name {
+      font-size: .8125rem;
+      line-height: 1.5rem;
+      color: var(--guide-ink);
+    }
+  }
+
+  // 英文标签更长：地区卡片在小桌面上就改为单列。
+  &:lang(en) {
+    @media (max-width: 1279.98px) {
+      .guide-regions__featured,
+      .guide-regions__secondary { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 991.98px) {
+      .guide-part__chapters {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-auto-flow: row;
+      }
+      .guide-routes__grid { grid-template-columns: minmax(0, 1fr); }
+      .guide-regions__others--wide { @include guide-chip-list; }
+    }
+    @media (max-width: 767.98px) {
+      .guide-region__topics { grid-template-columns: minmax(0, 1fr); }
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    .guide-regions__featured,
+    .guide-regions__secondary,
+    .guide-about__panel { grid-template-columns: minmax(0, 1fr); }
+    .guide-about__links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  // 窄平板：章节与事项改为单列，说明保持一行。
+  @media (max-width: 767.98px) {
+    .guide-part__chapters {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-auto-flow: row;
+    }
+    .guide-routes__grid { grid-template-columns: minmax(0, 1fr); }
+    .guide-about__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  // 首屏左右两栏而文字栏偏窄时（平板、小桌面），三个按钮放不下一行：
+  // 主按钮独占一行，两个次按钮平分下一行，避免 2 + 1 的错落。手机上同样处理。
+  @media (min-width: 900px) and (max-width: 1279.98px) {
+    .td-landing-hero__actions { @include guide-hero-actions-grid; }
+  }
+
+  @media (max-width: 899.98px) {
     .td-main .guide-home-hero {
-      padding: 36px 0 32px;
+      padding: 36px 0 36px;
       > .td-site-container {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 28px;
       }
     }
     .td-landing-hero__media {
       max-width: none;
-      border-radius: 12px;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--guide-radius-md);
     }
     .guide-section { padding-block: 3rem; }
   }
 
-  @media (max-width: 575px) {
+  @media (max-width: 575.98px) {
     .td-site-container { padding-inline: 1.25rem; }
-    .guide-part,
-    .guide-tool-card { padding: 1.25rem; }
-    .guide-part__chapters { grid-template-columns: 1fr; }
-    .guide-routes__grid,
-    .guide-profiles .guide-routes__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .td-landing-hero__title { font-size: 2.125rem; }
+    .td-landing-hero__lead { font-size: 1rem; }
+    .td-landing-hero__actions {
+      @include guide-hero-actions-grid;
+      max-width: none;
+    }
     .guide-head {
       flex-direction: column;
       align-items: flex-start;
       gap: .75rem;
+      margin-bottom: 1.75rem;
+    }
+    .guide-part,
+    .guide-region { padding: 1.25rem; }
+    .guide-about__panel { padding: 1.5rem 1.25rem; }
+    .guide-region__topics { grid-template-columns: minmax(0, 1fr); }
+    .guide-regions__others { gap: .5rem; }
+    .guide-regions__others--compact {
+      .guide-region-chip {
+        flex-direction: column;
+        gap: .125rem;
+        padding: .75rem .25rem;
+        text-align: center;
+      }
+      .guide-region-chip__name {
+        font-size: .75rem;
+        line-height: 1rem;
+        color: var(--guide-muted);
+      }
+    }
+    .guide-about__fact {
+      grid-template-columns: minmax(0, 1fr);
+      gap: .125rem;
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .guide-route { transition: none; &:hover { transform: none; } }
+  @media (max-width: 374.98px) {
+    .guide-about__links { grid-template-columns: minmax(0, 1fr); }
+    .guide-regions__others--compact .guide-region-chip__name { font-size: .6875rem; }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .guide-route,
+    .guide-region-chip,
+    .guide-head__more i,
+    .guide-region__topics i {
+      transition: none;
+      &:hover { transform: none; }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .guide-part,
+    .guide-route,
+    .guide-region,
+    .guide-region-chip,
+    .guide-about__panel { border: 1px solid CanvasText; }
+  }
+
+  @media print {
+    .guide-section { padding-block: 1.5rem; }
+    .guide-part,
+    .guide-route,
+    .guide-region,
+    .guide-region-chip,
+    .guide-about__panel {
+      box-shadow: none;
+      border: 1px solid #999;
+      break-inside: avoid;
+    }
+  }
+}
+
+// RTL：横向位移随书写方向翻转
+[dir="rtl"] .guide-home {
+  .guide-head__more:hover i,
+  .guide-region__topics a:hover i { transform: translateX(-2px); }
 }
 
 // ============================================================================
@@ -514,29 +940,31 @@
 // ============================================================================
 
 [data-bs-theme="dark"] .guide-home {
-  --guide-accent: #5fb3a6;
-  --guide-accent-hover: #7cc6ba;
-  --guide-accent-fg: #0c1715;
+  --guide-accent: #f07f86;
+  --guide-accent-hover: #f59ca1;
+  --guide-accent-fg: #1c0b0c;
   --guide-accent-soft: color-mix(in srgb, var(--guide-accent) 14%, var(--guide-surface));
   --guide-ring: color-mix(in srgb, var(--bs-emphasis-color) 11%, transparent);
+  --guide-rule: color-mix(in srgb, var(--bs-emphasis-color) 14%, transparent);
   --guide-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / .3);
   --guide-shadow-md: 0 8px 20px -6px rgb(0 0 0 / .5);
 }
 
 // Slate：冷静的石板蓝
-[data-td-theme-preset="slate"] .guide-home {
+[data-td-preset="slate"] .guide-home {
   --guide-accent: #1d5d8f;
   --guide-accent-hover: #164870;
   --guide-serif: var(--bs-body-font-family);
+  --guide-title-tracking: .04em;
 }
-[data-td-theme-preset="slate"][data-bs-theme="dark"] .guide-home {
+[data-td-preset="slate"][data-bs-theme="dark"] .guide-home {
   --guide-accent: #63a9e0;
   --guide-accent-hover: #82bcf0;
   --guide-accent-fg: #09131c;
 }
 
-// Ink：零圆角、零阴影、实线描边、国旗红
-[data-td-theme-preset="ink"] .guide-home {
+// Ink：零圆角、零阴影、实线描边
+[data-td-preset="ink"] .guide-home {
   --guide-accent: #b81d24;
   --guide-accent-hover: #93151b;
   --guide-radius-sm: 0px;
@@ -546,20 +974,19 @@
   --guide-shadow-md: 0 0 0 0 transparent;
   --guide-ring: var(--bs-border-color);
   --guide-hover-lift: 0px;
-
-  .td-landing-hero__media { border-radius: 0; }
 }
-[data-td-theme-preset="ink"][data-bs-theme="dark"] .guide-home {
+[data-td-preset="ink"][data-bs-theme="dark"] .guide-home {
   --guide-accent: #ff5c5c;
   --guide-accent-hover: #ff7a7a;
   --guide-accent-fg: #140808;
 }
 
 // Terminal：等宽排印、2px 圆角、无阴影
-[data-td-theme-preset="terminal"] .guide-home {
+[data-td-preset="terminal"] .guide-home {
   --guide-accent: #0d6e66;
   --guide-accent-hover: #09524c;
   --guide-serif: var(--guide-mono);
+  --guide-title-tracking: 0em;
   --guide-radius-sm: 2px;
   --guide-radius-md: 2px;
   --guide-radius-lg: 2px;
@@ -567,17 +994,15 @@
   --guide-shadow-md: 0 0 0 0 transparent;
   --guide-hover-lift: 0px;
 
-  .td-landing-hero__media { border-radius: 2px; }
-
-  .td-landing-hero__title,
   .guide-head h2,
+  .guide-about__intro h2,
   .guide-part__title,
   .guide-route__name,
-  .guide-tool-card__title {
+  .guide-region__title {
     font-family: var(--guide-mono);
   }
 }
-[data-td-theme-preset="terminal"][data-bs-theme="dark"] .guide-home {
+[data-td-preset="terminal"][data-bs-theme="dark"] .guide-home {
   --guide-accent: #4cc9bd;
   --guide-accent-hover: #6ee0d5;
   --guide-accent-fg: #071412;

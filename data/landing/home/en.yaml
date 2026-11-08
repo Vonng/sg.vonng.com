@@ -1,0 +1,144 @@
+# English home landing data (Life in Singapore).
+# Used by content/_index.en.md (layout: landing, landing: home). The guide itself is
+# written in Chinese only: every entry here links to the Chinese page (hreflang zh-CN),
+# and the page says so once in the hero and once per section rather than on every card.
+# Hero and footer links run through Hugo's relLangURL, so Chinese targets are written
+# as ../book/ (resolves to /book/); the site partials resolve `page:` in the zh site.
+
+sections:
+  - type: hero
+    data:
+      class: guide-home-hero
+      title: Life in Singapore
+      lead: Understand how Singapore works and find your way through everyday life, from passes and housing to health care, work and family.
+      note: The guide is written in Simplified Chinese; this page maps it in English.
+      note_icon: fa-solid fa-language
+      image:
+        src: /images/sg-life-hero.webp
+        alt: Illustration of a bayfront promenade with Marina Bay Sands and the Supertrees
+      media:
+        ratio: 1fr 1.1fr
+        max_width: 600px
+      actions:
+        - { label: Read in Chinese, url: ../book/, style: primary, icon: fa-solid fa-book-open }
+        - { label: By task, url: "#routes", style: ghost, icon: fa-solid fa-list-check }
+        - { label: By situation, url: "#profiles", style: ghost, icon: fa-solid fa-id-card }
+
+  - type: guide-parts
+    partial: sg/home/parts.html
+    key: contents
+    data:
+      title: Contents
+      desc: Five parts, from background to practice. Each chapter stands on its own and opens in Chinese.
+      more: { label: Full contents, page: /book, anchor: contents }
+      items:
+        - page: /book/foundations
+          icon: fa-solid fa-city
+          title: Understanding Singapore
+          desc: Island geography, history, institutions and communities.
+          chapters:
+            geography: { title: "City, geography and surroundings", desc: "Neighbourhoods, addresses, weather and resources" }
+            history: { title: "History and how society formed", desc: "A straits port, independence and HDB memories" }
+            government: { title: "Government and public affairs", desc: "State institutions, public services and taking part" }
+            society: { title: "Ethnicity, religion and society", desc: "Racial categories, festivals and migrant families" }
+            culture: { title: "Everyday manners and culture", desc: "Social cues, hawker centres and class pressure" }
+            world: { title: "Singapore and the world", desc: "ASEAN neighbours, trade, migration and diplomacy" }
+        - page: /book/life
+          icon: fa-solid fa-house
+          title: Setting up daily life
+          desc: Passes, housing, shopping, transport and digital life.
+          chapters:
+            documents: { title: "Status, passes and paperwork", desc: "Status checks, pass renewals, PR and National Service" }
+            housing: { title: "Housing, buying and neighbours", desc: "Renting, buying private homes and neighbour disputes" }
+            household: { title: "Food, shopping and running a home", desc: "Groceries, meals, utilities, repairs and returns" }
+            transport: { title: "Getting around", desc: "MRT, buses, taxis, driving and land checkpoints" }
+            digital: { title: "Digital life and phones", desc: "Singpass, mobile contracts and avoiding scams" }
+            community: { title: "Community, facilities and leisure", desc: "Libraries, community courses and neighbours" }
+        - page: /book/people
+          icon: fa-solid fa-heart-pulse
+          title: Health, family and learning
+          desc: Health care, family, school, language and ageing.
+          chapters:
+            healthcare: { title: "Health care", desc: "Where to see a doctor, costs, medicines and records" }
+            accessibility: { title: "Mental health, disability and care support", desc: "Counselling, assistive devices and respite care" }
+            family: { title: "Relationships, children and family care", desc: "Marriage, pregnancy, birth, childcare and helpers" }
+            school: { title: "School", desc: "Curriculum, exams, parents and after-school care" }
+            learning: { title: "Higher education and lifelong learning", desc: "Universities, polytechnics, fees and adult learning" }
+            language: { title: "English, Mandarin and many languages", desc: "Speaking across languages, at counters and at home" }
+            ageing: { title: "Ageing, retirement and care", desc: "Re-employment, long-term care and after a death" }
+        - page: /book/work
+          icon: fa-solid fa-briefcase
+          title: Work, money and business
+          desc: Jobs, employment rights, CPF, tax and business.
+          chapters:
+            career: { title: "Finding work and careers", desc: "Job channels, CVs, interviews and checking agencies" }
+            employment: { title: "Employment rights, injury and leaving", desc: "Rights at work, salary claims, injury and job loss" }
+            finance: { title: "Banking, CPF and personal finance", desc: "Banking, CPF, insurance, saving and investing" }
+            tax: { title: "Personal tax and cross-border income", desc: "Filing, correcting assessments and tax clearance" }
+            business: { title: "Starting and running a business", desc: "Registration, ongoing filings and closing down" }
+        - page: /book/rights
+          icon: fa-solid fa-scale-balanced
+          title: Law, risk and the outdoors
+          desc: Legal process, where to get help and public safety.
+          chapters:
+            legal: { title: "Law, rights and where to get help", desc: "Courts, legal aid and notice deadlines" }
+            contracts: { title: "Contracts and disputes", desc: "Checking terms, payment, delivery and breach" }
+            safety: { title: "Public safety and emergencies", desc: "Emergency help, home fires and everyday risks" }
+            outdoors: { title: "Nature, the outdoors and travel abroad", desc: "Parks, waters, cross-border trips and travel help" }
+
+  - type: guide-routes
+    partial: sg/home/routes.html
+    key: routes
+    data:
+      title: By task
+      desc: Each path gathers topics from across the book and sets out what to settle first.
+      more: { label: All tasks, page: /docs/routes }
+      columns: 2
+      layout: rows
+      items:
+        - { name: Settling in, desc: "A place to stay, daily shopping and a budget", page: /docs/routes/settling-in, icon: fa-solid fa-couch }
+        - { name: Renting, desc: "Tenant eligibility, checking listings and signing", page: /docs/routes/renting, icon: fa-solid fa-key }
+        - { name: New job, desc: "Permission to work, first day and salary account", page: /docs/routes/start-work, icon: fa-solid fa-briefcase }
+        - { name: Leaving a job, desc: "Final pay, your pass and IR21 tax clearance", page: /docs/routes/leaving-job, icon: fa-solid fa-right-from-bracket }
+        - { name: Cross-border trips, desc: "Travel documents, vehicles and declarations on return", page: /docs/routes/cross-border-trip, icon: fa-solid fa-bridge }
+        - { name: Illness, desc: "Where to go, subsidies, insurance and bills", page: /docs/routes/illness, icon: fa-solid fa-stethoscope }
+        - { name: New baby, desc: "Antenatal care, birth registration and childcare", page: /docs/routes/having-child, icon: fa-solid fa-baby-carriage }
+        - { name: Scams, desc: "Stopping losses, reporting and restoring accounts", page: /docs/routes/digital-safety, icon: fa-solid fa-user-shield }
+        - { name: Retirement, desc: "Re-employment, monthly income and support for seniors", page: /docs/routes/retirement, icon: fa-solid fa-umbrella-beach }
+        - { name: Bereavement, desc: "Death certificate, the funeral and the estate", page: /docs/routes/when-someone-dies, icon: fa-solid fa-dove }
+
+  - type: guide-routes
+    partial: sg/home/routes.html
+    key: profiles
+    data:
+      class: guide-profiles
+      title: By situation
+      desc: The same matter can follow different rules depending on citizenship, pass and family.
+      columns: 2
+      layout: rows
+      items:
+        - { name: Citizens, desc: "CPF, health coverage and family arrangements", page: /docs/profiles/citizen, icon: fa-solid fa-id-card }
+        - { name: Permanent residents, desc: "Getting PR, the REP and leaving Singapore", page: /docs/profiles/pr, icon: fa-solid fa-house-user }
+        - { name: Work pass holders, desc: "Rights and steps by type of work pass", page: /docs/profiles/worker, icon: fa-solid fa-id-badge }
+        - { name: Students, desc: "Student's Pass, working rules and daily life", page: /docs/profiles/student, icon: fa-solid fa-graduation-cap }
+        - { name: Dependants, desc: "Each family member's pass and issuing agency", page: /docs/profiles/family, icon: fa-solid fa-people-roof }
+        - { name: Visitors, desc: "Length of stay, getting around and medical care", page: /docs/profiles/visitor, icon: fa-solid fa-suitcase-rolling }
+        - { name: Disability and care, desc: "Assessments, assistive devices, adjustments and care", page: /docs/profiles/disability-care, icon: fa-solid fa-universal-access }
+        - { name: Financial hardship, desc: "Help with living costs, health, children and legal issues", page: /docs/profiles/low-income, icon: fa-solid fa-hand-holding-heart }
+
+  - type: guide-about
+    partial: sg/home/about.html
+    key: about
+    data:
+      title: About this guide
+      desc: An independent reference to Singapore society and daily life, written in Chinese. Read it through, or look up one question.
+      links:
+        - { label: Reading notes, page: /docs/about, icon: fa-solid fa-book-bookmark }
+        - { label: Glossary, page: /docs/glossary, icon: fa-solid fa-language }
+        - { label: Print edition, url: /_print/book/, icon: fa-solid fa-print }
+        - { label: GitHub, url: "https://github.com/Vonng/sg.vonng.com", external: true, icon: fa-brands fa-github }
+      facts:
+        - { label: Language, text: "Simplified Chinese, keeping the English terms used on forms and at counters." }
+        - { label: Readers, text: "Citizens, PRs, workers, students, dependants, visitors and people thinking of moving." }
+        - { label: Sources, text: "Policy facts cite the responsible agency; each page states its scope and check date." }
+        - { label: Status, text: "Independent, not a government site. Agencies make the actual decisions." }

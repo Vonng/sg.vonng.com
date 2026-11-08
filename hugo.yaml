@@ -2,6 +2,7 @@ title: 新加坡生活指南
 baseURL: https://sg.vonng.com/
 theme: oink
 defaultContentLanguage: zh
+defaultContentLanguageInSubdir: false
 hasCJKLanguage: true
 timeZone: Asia/Singapore
 enableRobotsTXT: true
@@ -14,6 +15,36 @@ languages:
     weight: 1
     params:
       description: 理解新加坡社会，找到日常生活与人生事务的办事入口。
+  # 英文只有首页（content/_index.en.md）：它是中文全书的英文地图，入口都指向中文正文。
+  # 英文站没有可检索的正文，因此关闭其搜索；导航锚定英文首页的三个分区。
+  en:
+    label: English
+    locale: en-SG
+    weight: 2
+    title: Life in Singapore
+    params:
+      description: A Chinese-language guide to Singapore society and everyday life.
+      offline_search: false
+    menus:
+      main:
+      - identifier: contents
+        name: Contents
+        url: '#contents'
+        weight: 10
+        params:
+          icon: fa-solid fa-book-open
+      - identifier: routes
+        name: Tasks
+        url: '#routes'
+        weight: 20
+        params:
+          icon: fa-solid fa-list-check
+      - identifier: profiles
+        name: Situations
+        url: '#profiles'
+        weight: 30
+        params:
+          icon: fa-solid fa-id-card
 markup:
   goldmark:
     renderer:
