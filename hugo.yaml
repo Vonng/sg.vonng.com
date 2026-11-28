@@ -29,19 +29,19 @@ languages:
       main:
       - identifier: contents
         name: Contents
-        url: '#contents'
+        url: '/#contents'
         weight: 10
         params:
           icon: fa-solid fa-book-open
       - identifier: routes
         name: Tasks
-        url: '#routes'
+        url: '/#routes'
         weight: 20
         params:
           icon: fa-solid fa-list-check
       - identifier: profiles
         name: Situations
-        url: '#profiles'
+        url: '/#profiles'
         weight: 30
         params:
           icon: fa-solid fa-id-card
