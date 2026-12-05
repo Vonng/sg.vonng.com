@@ -85,7 +85,9 @@ params:
     preset_menu:
     - paper
     - slate
+    - github
     - ink
+    - news
     - terminal
     theme_color: '#245b54'
     typography: system
